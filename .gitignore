@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# Release tarballs and build output from makepkg
+aur/*.tar.gz
+aur/src/
+aur/pkg/
+aur/*.pkg.tar.*

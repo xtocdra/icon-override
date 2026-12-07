@@ -1,0 +1,7 @@
+{
+  "uuid": "icon-override@iconoverride.github.io",
+  "name": "Icon Override",
+  "description": "Shows the icons chosen in the Icon Override app in the dash, dock, Alt+Tab switcher, overview and top bar.",
+  "shell-version": ["49", "50", "51"],
+  "version": 0.4.1
+}

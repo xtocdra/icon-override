@@ -1,0 +1,71 @@
+# Icon Override
+
+Change app icons on GNOME 51. Python, GTK 4 and libadwaita.
+
+## Run from source (Arch)
+
+    sudo pacman -S --needed python python-gobject gtk4 libadwaita librsvg polkit
+    python3 src/app.py
+
+"All users" is disabled when run from source: the app only runs a root-owned
+helper as root. Install the package to enable it.
+
+## Use
+
+1. Pick an app. You see its default and current icon.
+2. Pick an installed icon theme, or "Open folder…" for any directory.
+3. Search (pre-filled with the app's icon name; shorten it for more results).
+4. Choose "Apply to" (only you, or all users) and "Change" (see below), then Apply.
+
+On a narrow window the app shows the app list and the icon page one at a time.
+
+## What "Change" does
+
+| Choice | Effect |
+|---|---|
+| Launcher and GNOME Shell | Edits the launcher file and also tells the Shell extension |
+| Launcher file only | Edits the `.desktop` file (app grid, dock, search) |
+| GNOME Shell only | Leaves every `.desktop` file alone; the extension swaps the icon in the dash, dock, Alt+Tab, overview and top bar. Works for Flatpak apps with "All users" too |
+
+The extension ships in the package. Turn it on from the banner in the app or with
+`gnome-extensions enable icon-override@iconoverride.github.io`. On Wayland, log out
+and back in once after installing so GNOME Shell finds it. Its lists are
+`~/.config/icon-override/shell-overrides.json` and `/etc/icon-override/shell-overrides.json`
+(your list wins). Icons already on screen update the next time they are redrawn.
+
+GNOME draws no app icon in window title bars, so there is nothing for the extension to
+change there. An app that draws its own title-bar icon has to be changed in that app.
+
+## Symbolic icons
+
+Main menu > "Symbolic Icons…" lets you pick an installed icon theme and use only its
+symbolic icons (the single-colour icons in title bar buttons such as close, minimize and
+maximize, in menus and in toolbars). Your own icon theme keeps providing every other icon.
+
+Technically the app creates a small theme `IconOverride-Symbolic` in
+`~/.local/share/icons`. It contains copies of the chosen theme's symbolic icons and
+inherits from the icon theme you use now, and it becomes the active icon theme. "Use
+Default" gives your own theme back and deletes it. If you later pick another icon theme in
+Settings, the symbolic icons stop applying until you press Apply again. This is per user,
+and apps that draw their own icons (Qt, Electron, Firefox) are not affected.
+
+## What gets written
+
+| Case | File written |
+|---|---|
+| Only for me, system app | copy in `~/.local/share/applications` |
+| Only for me, your own .desktop | edited in place, old Icon remembered |
+| All users | `/usr/local/share/applications` (`/usr/share` is not modified) |
+| Shell part | icon copy under `icon-override/shell/` and an entry in `shell-overrides.json` |
+
+The chosen icon is copied to `<data dir>/icon-override/`, so removing the theme
+later does not break it.
+
+## Limits
+
+- A copied .desktop file does not follow package updates. If an update changes
+  how the app launches, "Restore default" and apply again.
+- System-installed Flatpak apps cannot get a launcher override for all users; use "GNOME Shell only" or "Only for me".
+- The Shell extension is untested on real GNOME Shell by the author; report problems with the extension's journal output (`journalctl -b /usr/bin/gnome-shell | grep -i 'icon override'`).
+- Restore "All users" overrides before uninstalling; removing the package does
+  not undo them.

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Icon Override
+Comment=Change the icons of your apps
+Exec=icon-override
+Icon=io.github.iconoverride
+Terminal=false
+Categories=GNOME;GTK;Utility;Settings;
+Keywords=icon;theme;launcher;dock;
+StartupNotify=true
