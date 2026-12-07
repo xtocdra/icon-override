@@ -2,10 +2,20 @@
 
 Change app icons on GNOME 51. Python, GTK 4 and libadwaita.
 
-## Run from source (Arch)
+## Manual Install
 
-    sudo pacman -S --needed python python-gobject gtk4 libadwaita librsvg polkit
-    python3 src/app.py
+    mkdir icon-override
+    cd icon-ovveride
+    git clone https://github.com/xtocdra/icon-override.git
+    make install
+
+## AUR Install
+
+    mkdir icon-override
+    cd icon-ovveride
+    git clone https://github.com/xtocdra/icon-override.git
+    cd aur
+    makepkg -si
 
 "All users" is disabled when run from source: the app only runs a root-owned
 helper as root. Install the package to enable it.
