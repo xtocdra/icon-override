@@ -97,7 +97,9 @@ later does not break it.
 
 ## Things to know
 
-This still works through the icon theme, so it only affects GTK and libadwaita apps. Qt, Electron and Firefox keep their own icons.
-If you later change your icon theme in Settings, the override stops applying. The dialog says so, and pressing Apply again turns it back on.
-Open apps may take a few seconds to update, or need a restart.
-A theme with no symbolic icons is rejected without changing anything.
+- Qt, Electron and Firefox keep their own icons.
+- If you later change your icon theme in Settings, the override stops applying. The dialog says so, and pressing Apply again turns it back on.
+- Open apps may take a few seconds to update, or need a restart.
+- A theme with no symbolic icons is rejected without changing anything.
+<img width="957" height="1044" alt="Screenshot From 2026-12-07 15-28-34" src="https://github.com/user-attachments/assets/4aa483c1-c0e8-48b2-ae80-34124b0d59e6" />
+<img width="957" height="1044" alt="Screenshot From 2026-12-07 15-28-00" src="https://github.com/user-attachments/assets/c74e3288-9df4-4138-8146-06e1789cf447" />
