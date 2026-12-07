@@ -93,3 +93,11 @@ later does not break it.
 - The Shell extension is untested on real GNOME Shell by the author; report problems with the extension's journal output (`journalctl -b /usr/bin/gnome-shell | grep -i 'icon override'`).
 - Restore "All users" overrides before uninstalling; removing the package does
   not undo them.
+
+
+## Things to know
+
+This still works through the icon theme, so it only affects GTK and libadwaita apps. Qt, Electron and Firefox keep their own icons.
+If you later change your icon theme in Settings, the override stops applying. The dialog says so, and pressing Apply again turns it back on.
+Open apps may take a few seconds to update, or need a restart.
+A theme with no symbolic icons is rejected without changing anything.
