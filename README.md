@@ -1,8 +1,11 @@
 # Icon Override
 
-Change app icons on GNOME 51. Python, GTK 4 and libadwaita.
+Change app icons on GNOME 51.
 
 <img width="957" height="1044" alt="Screenshot From 2026-12-07 15-28-00" src="https://github.com/user-attachments/assets/c74e3288-9df4-4138-8146-06e1789cf447" />
+
+
+Change symbolic icons on window top bar icons such as minimize, close, menu etc
 
 <img width="957" height="1044" alt="Screenshot From 2026-12-07 15-28-34" src="https://github.com/user-attachments/assets/4aa483c1-c0e8-48b2-ae80-34124b0d59e6" />
 
