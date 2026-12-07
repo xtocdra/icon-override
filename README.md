@@ -1,4 +1,4 @@
-# Icon Override
+# Icon Override for GNOME (GTK and libadwaita)
 
 Change app icons on GNOME 51.
 
