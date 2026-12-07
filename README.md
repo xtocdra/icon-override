@@ -2,13 +2,29 @@
 
 Change app icons on GNOME 51. Python, GTK 4 and libadwaita.
 
+## Testing the App before installing to system
+
+    mkdir icon-override
+    cd icon-ovveride
+    git clone https://github.com/xtocdra/icon-override.git
+    #first test the integrity of the app.
+    cd tests
+    python3 test_core.py
+    #then test the app from icon-override/src directory
+    cd ../src
+    python3 app.py
+
+"All users" is disabled when run from source: the app only runs a root-owned
+helper as root. Install the package to enable it.
+
+
 ## Manual Install
 
     mkdir icon-override
     cd icon-ovveride
     git clone https://github.com/xtocdra/icon-override.git
     make install
-
+    
 ## AUR Install
 
     mkdir icon-override
@@ -17,8 +33,6 @@ Change app icons on GNOME 51. Python, GTK 4 and libadwaita.
     cd aur
     makepkg -si
 
-"All users" is disabled when run from source: the app only runs a root-owned
-helper as root. Install the package to enable it.
 
 ## Use
 
