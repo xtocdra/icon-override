@@ -39,7 +39,6 @@ helper as root. Install the package to enable it.
     cd icon-ovveride
     # use wget to download PKGBUILD File
     wget http://github.com/xtocdra/icon-override/blob/main/aur/PKGBUILD
-    cd aur
     makepkg -si
 
 
