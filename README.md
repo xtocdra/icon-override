@@ -1,14 +1,18 @@
-# Icon Override
+# Icon Override for GNOME
 
-Change app icons on GNOME 51. Python, GTK 4 and libadwaita.
+A lot of users found that custom theme icon's name is sometimes different from the original app.desktop file.
+icon-override app is to override the icons to your liking and match with the your chosen theme.
 
-## Run from source (Arch)
+Here are the screenshot from the app:
+#### Change app icons on GNOME 51.
 
-    sudo pacman -S --needed python python-gobject gtk4 libadwaita librsvg polkit
-    python3 src/app.py
+<img width="957" height="1044" alt="Screenshot From 2026-12-07 15-28-00" src="https://github.com/user-attachments/assets/c74e3288-9df4-4138-8146-06e1789cf447" />
 
-"All users" is disabled when run from source: the app only runs a root-owned
-helper as root. Install the package to enable it.
+
+#### Change symbolic icons on window top bar icons such as minimize, close, menu etc
+
+<img width="957" height="1044" alt="Screenshot From 2026-12-07 15-28-34" src="https://github.com/user-attachments/assets/4aa483c1-c0e8-48b2-ae80-34124b0d59e6" />
+
 
 ## Use
 
@@ -42,12 +46,21 @@ Main menu > "Symbolic Icons…" lets you pick an installed icon theme and use on
 symbolic icons (the single-colour icons in title bar buttons such as close, minimize and
 maximize, in menus and in toolbars). Your own icon theme keeps providing every other icon.
 
+By default the file and folder icons (folders, file types, emblems) are left out, so the
+main view of Files keeps your own theme. Turn off "Keep File and Folder Icons" to include them.
+
 Technically the app creates a small theme `IconOverride-Symbolic` in
 `~/.local/share/icons`. It contains copies of the chosen theme's symbolic icons and
 inherits from the icon theme you use now, and it becomes the active icon theme. "Use
 Default" gives your own theme back and deletes it. If you later pick another icon theme in
 Settings, the symbolic icons stop applying until you press Apply again. This is per user,
 and apps that draw their own icons (Qt, Electron, Firefox) are not affected.
+
+## Tested on
+
+Arch Linux with GNOME 51. With a symbolic theme applied, the file and folder icons in the
+main view of Files (Nautilus) stay on your own icon theme, and the sidebar uses the chosen
+theme's symbolic icons.
 
 ## What gets written
 
@@ -69,3 +82,39 @@ later does not break it.
 - The Shell extension is untested on real GNOME Shell by the author; report problems with the extension's journal output (`journalctl -b /usr/bin/gnome-shell | grep -i 'icon override'`).
 - Restore "All users" overrides before uninstalling; removing the package does
   not undo them.
+
+
+## Things to know
+
+- Qt, Electron and Firefox keep their own icons.
+- If you later change your icon theme in Settings, the override stops applying. The dialog says so, and pressing Apply again turns it back on.
+- Open apps may take a few seconds to update, or need a restart.
+- A theme with no symbolic icons is rejected without changing anything.
+
+
+## Testing the App before installing to system
+
+    sudo pacman -S --needed python python-gobject gtk4 libadwaita librsvg polkit
+    git clone https://github.com/xtocdra/icon-override.git
+    cd icon-override
+    # first test the integrity of the app
+    python3 tests/test_core.py
+    # then run the app from the source directory
+    python3 src/app.py
+
+"All users" is disabled when run from source: the app only runs a root-owned
+helper as root. Install the package to enable it.
+
+
+## Manual Install
+
+    git clone https://github.com/xtocdra/icon-override.git
+    cd icon-override
+    sudo make install
+
+
+## Install with the PKGBUILD
+
+    mkdir icon-override-pkg && cd icon-override-pkg
+    curl -O https://raw.githubusercontent.com/xtocdra/icon-override/main/aur/PKGBUILD
+    makepkg -si

@@ -415,6 +415,12 @@ class Window(Adw.ApplicationWindow):
                 self.sym_row.set_selected(index)
         self.sym_row.connect("notify::selected", lambda *_: self.refresh_symbolic())
         self.sym_group.add(self.sym_row)
+        self.sym_keep = Adw.SwitchRow(
+            title="Keep File and Folder Icons",
+            subtitle="Folders, file types and emblems, for example in the Files app, "
+                     "stay as they are",
+            active=symbolic.keeps_file_icons())
+        self.sym_group.add(self.sym_keep)
 
         preview_row = Adw.ActionRow(title="Preview")
         strip = Gtk.Box(spacing=12, valign=Gtk.Align.CENTER)
@@ -491,6 +497,7 @@ class Window(Adw.ApplicationWindow):
 
     def on_apply_symbolic(self, _button):
         chosen = self._selected_symbolic_theme()
+        keep = self.sym_keep.get_active()
         try:
             settings = symbolic.DesktopSettings()
         except symbolic.SymbolicError as e:
@@ -501,7 +508,7 @@ class Window(Adw.ApplicationWindow):
 
         def work():
             try:
-                symbolic.apply(chosen[1], settings)
+                symbolic.apply(chosen[1], settings, keep_file_icons=keep)
                 error = None
             except (symbolic.SymbolicError, OSError, GLib.Error) as e:
                 error = str(e)

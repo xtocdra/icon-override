@@ -19,6 +19,12 @@ FALLBACK_BASE = "Adwaita"
 SYMBOLIC = re.compile(r"(-symbolic(-(rtl|ltr))?\.svg|\.symbolic\.png)$")
 MAX_FILE = 1024 * 1024
 SECTION_KEYS = ("Size", "Type", "MinSize", "MaxSize", "Scale", "Context", "Threshold")
+# Symbolic icons that stand for files and folders (Files shows these in its main
+# view and as emblems). They are skipped by default so those keep the user's own icons.
+FILE_ICONS = re.compile(
+    r"^(folder(?!-new$)(-.*)?|inode-.*|text-x-.*|image-x-.*|audio-x-.*|video-x-.*|font-x-.*"
+    r"|package-x-.*|x-office-.*|x-content-.*|application-x-.*|application-vnd.*|application-pdf"
+    r"|application-zip|application-rtf|application-octet-stream|emblem-.*|unknown)$")
 SAFE_VALUE = re.compile(r"^[A-Za-z0-9_.-]+$")
 SAFE_DIR = re.compile(r"^[\w.@+-]+(/[\w.@+-]+)*$")
 PREVIEW = ["window-close-symbolic", "window-minimize-symbolic",
@@ -99,8 +105,14 @@ def _chain(theme_path, dirs):
     return chain
 
 
-def _symbolic_dirs(chain):
-    """Yield (relative dir, section values, [file names]) for dirs holding symbolic icons."""
+def _is_file_icon(filename):
+    return bool(FILE_ICONS.match(SYMBOLIC.sub("", filename)))
+
+
+def _symbolic_dirs(chain, keep_file_icons=False):
+    """Yield (relative dir, section values, [file names]) for dirs holding symbolic icons.
+
+    With keep_file_icons, file type and folder icons are left out."""
     for path, kf in chain:
         for rel in _list(kf, "Directories") + _list(kf, "ScaledDirectories"):
             if not SAFE_DIR.match(rel) or ".." in rel.split("/"):
@@ -118,9 +130,13 @@ def _symbolic_dirs(chain):
                     section[key] = value
             if "Size" not in section:
                 continue
+            if keep_file_icons and (section.get("Context", "").lower() == "mimetypes"
+                                    or "mimetypes" in rel.lower().split("/")):
+                continue
             files = [f for f in sorted(os.listdir(folder))
                      if SYMBOLIC.search(f) and os.path.isfile(os.path.join(folder, f))
-                     and os.path.getsize(os.path.join(folder, f)) <= MAX_FILE]
+                     and os.path.getsize(os.path.join(folder, f)) <= MAX_FILE
+                     and not (keep_file_icons and _is_file_icon(f))]
             if files:
                 yield rel, folder, section, files
 
@@ -157,6 +173,13 @@ def source(icons_dir=None):
     return _read_key(os.path.join(icons_dir, THEME, "index.theme"), "X-IconOverride-SourceName")
 
 
+def keeps_file_icons(icons_dir=None):
+    """Whether the applied theme leaves file and folder icons alone (default True)."""
+    icons_dir = icons_dir or default_icons_dir()
+    return _read_key(os.path.join(icons_dir, THEME, "index.theme"),
+                     "X-IconOverride-KeepFiles") != "false"
+
+
 def is_active(settings, icons_dir=None):
     """True when our theme is in use (or nothing is overridden)."""
     return source(icons_dir) is None or settings.get_theme() == THEME
@@ -168,7 +191,7 @@ def _remove(path):
         shutil.rmtree(path, ignore_errors=True)
 
 
-def _index_text(base, source_id, source_name, sections):
+def _index_text(base, source_id, source_name, sections, keep_file_icons):
     plain = [d for d, s in sections.items() if s.get("Scale", "1") == "1"]
     scaled = [d for d in sections if d not in plain]
     lines = ["[Icon Theme]", "Name=Icon Override Symbolic",
@@ -177,7 +200,8 @@ def _index_text(base, source_id, source_name, sections):
     if scaled:
         lines.append(f"ScaledDirectories={','.join(scaled)}")
     lines += [f"X-IconOverride-Base={base}", f"X-IconOverride-Source={source_id}",
-              f"X-IconOverride-SourceName={source_name}", ""]
+              f"X-IconOverride-SourceName={source_name}",
+              f"X-IconOverride-KeepFiles={'true' if keep_file_icons else 'false'}", ""]
     for rel, section in sections.items():
         lines.append(f"[{rel}]")
         lines += [f"{k}={v}" for k, v in section.items()]
@@ -185,8 +209,10 @@ def _index_text(base, source_id, source_name, sections):
     return "\n".join(lines)
 
 
-def apply(theme_path, settings, icons_dir=None, dirs=None):
-    """Use the symbolic icons of theme_path. Returns how many icons were copied."""
+def apply(theme_path, settings, icons_dir=None, dirs=None, keep_file_icons=True):
+    """Use the symbolic icons of theme_path. Returns how many icons were copied.
+
+    keep_file_icons leaves folder, file type and emblem icons to the user's own theme."""
     icons_dir = icons_dir or default_icons_dir()
     theme_path = os.path.abspath(theme_path)
     source_id = os.path.basename(theme_path)
@@ -206,7 +232,7 @@ def apply(theme_path, settings, icons_dir=None, dirs=None):
     new = tempfile.mkdtemp(prefix=".IconOverride-new-", dir=icons_dir)
     try:
         sections, count = {}, 0
-        for rel, folder, section, files in _symbolic_dirs(chain):
+        for rel, folder, section, files in _symbolic_dirs(chain, keep_file_icons):
             target = os.path.join(new, rel)
             os.makedirs(target, exist_ok=True)
             for filename in files:
@@ -218,7 +244,7 @@ def apply(theme_path, settings, icons_dir=None, dirs=None):
         if not count:
             raise SymbolicError("This theme has no symbolic icons")
         with open(os.path.join(new, "index.theme"), "w", encoding="utf-8") as f:
-            f.write(_index_text(base, source_id, name, sections))
+            f.write(_index_text(base, source_id, name, sections, keep_file_icons))
         os.chmod(new, 0o755)
         final = os.path.join(icons_dir, THEME)
         old = None
