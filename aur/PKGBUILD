@@ -10,16 +10,16 @@ depends=('python' 'python-gobject' 'glib2' 'gtk4' 'libadwaita' 'librsvg' 'polkit
 optdepends=('gnome-shell: change icons in the dock, Alt+Tab and overview')
 makedepends=('make')
 source_name=("$pkgname-$pkgver.tar.gz")
-source=("$source_name::$url/archive/$source_name")
+source=("$source_name::$url/releases/download/v$pkgver/$source_name")
 sha256sums=('cb0a6d1b767bc9fd1f6c21afa8ae4ae170d31e2c7f0049368607696b80b1327d')
 
 check() {
-  cd "$pkgname-$pkgver"
+  #cd "$pkgname-$pkgver"
   make test
 }
 
 package() {
-  cd "$pkgname-$pkgver"
+  #cd "$pkgname-$pkgver"
   make DESTDIR="$pkgdir" install
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
