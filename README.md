@@ -14,36 +14,6 @@ Here are the screenshot from the app:
 <img width="957" height="1044" alt="Screenshot From 2026-12-07 15-28-34" src="https://github.com/user-attachments/assets/4aa483c1-c0e8-48b2-ae80-34124b0d59e6" />
 
 
-## Testing the App before installing to system
-
-    mkdir icon-override
-    cd icon-ovveride
-    git clone https://github.com/xtocdra/icon-override.git
-    #first test the integrity of the app.
-    cd tests
-    python3 test_core.py
-    #then test the app from icon-override/src directory
-    cd ../src
-    python3 app.py
-
-"All users" is disabled when run from source: the app only runs a root-owned
-helper as root. Install the package to enable it.
-
-
-## Manual Install
-
-    mkdir icon-override
-    cd icon-ovveride
-    git clone https://github.com/xtocdra/icon-override.git
-    make install
-    
-## AUR Install
-
-    # use wget or curl to download PKGBUILD File
-    curl --create-dirs --output ./icon-ovveride/PKGBUILD  http://github.com/xtocdra/icon-override/blob/main/aur/PKGBUILD
-    makepkg -si
-
-
 ## Use
 
 1. Pick an app. You see its default and current icon.
@@ -111,4 +81,38 @@ later does not break it.
 - If you later change your icon theme in Settings, the override stops applying. The dialog says so, and pressing Apply again turns it back on.
 - Open apps may take a few seconds to update, or need a restart.
 - A theme with no symbolic icons is rejected without changing anything.
+
+
+## Testing the App before installing to system
+
+    mkdir icon-override
+    cd icon-ovveride
+    git clone https://github.com/xtocdra/icon-override.git
+    #first test the integrity of the app.
+    cd tests
+    python3 test_core.py
+    #then test the app from icon-override/src directory
+    cd ../src
+    python3 app.py
+
+"All users" is disabled when run from source: the app only runs a root-owned
+helper as root. Install the package to enable it.
+
+
+## Manual Install
+
+    #just do make install, if you are already cloning the git
+    mkdir icon-override
+    cd icon-ovveride
+    git clone https://github.com/xtocdra/icon-override.git
+    make install
+    
+## AUR Install
+
+    # use wget or curl to download PKGBUILD File
+    curl --create-dirs --output ./icon-ovveride/PKGBUILD  http://github.com/xtocdra/icon-override/blob/main/aur/PKGBUILD
+    makepkg -si
+
+
+
 
