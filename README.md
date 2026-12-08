@@ -37,7 +37,8 @@ helper as root. Install the package to enable it.
 
     mkdir icon-override
     cd icon-ovveride
-    git clone https://github.com/xtocdra/icon-override.git
+    # use wget to download PKGBUILD File
+    wget http://github.com/xtocdra/icon-override/blob/main/aur/PKGBUILD
     cd aur
     makepkg -si
 
