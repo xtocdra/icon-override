@@ -1,11 +1,15 @@
-# Icon Override for GNOME (GTK and libadwaita)
+# Icon Override for GNOME
 
-### Change app icons on GNOME 51.
+A lot of users found that custom theme icon's name is sometimes different from the original app.desktop file.
+icon-override app is to override the icons to your liking and match with the your chosen theme.
+
+Here are the screenshot from the app:
+#### Change app icons on GNOME 51.
 
 <img width="957" height="1044" alt="Screenshot From 2026-12-07 15-28-00" src="https://github.com/user-attachments/assets/c74e3288-9df4-4138-8146-06e1789cf447" />
 
 
-### Change symbolic icons on window top bar icons such as minimize, close, menu etc
+#### Change symbolic icons on window top bar icons such as minimize, close, menu etc
 
 <img width="957" height="1044" alt="Screenshot From 2026-12-07 15-28-34" src="https://github.com/user-attachments/assets/4aa483c1-c0e8-48b2-ae80-34124b0d59e6" />
 
