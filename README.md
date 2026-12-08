@@ -1,7 +1,7 @@
 # Icon Override for GNOME
 
 A lot of users found that custom theme icon's name is sometimes different from the original app.desktop file.
-icon-override app is to override the icons to your liking and match with the your chosen theme.
+icon-override app is to override the icons to your liking and match with your chosen theme.
 
 Here are the screenshot from the app:
 #### Change app icons on GNOME 51.
