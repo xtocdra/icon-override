@@ -46,12 +46,21 @@ Main menu > "Symbolic Icons…" lets you pick an installed icon theme and use on
 symbolic icons (the single-colour icons in title bar buttons such as close, minimize and
 maximize, in menus and in toolbars). Your own icon theme keeps providing every other icon.
 
+By default the file and folder icons (folders, file types, emblems) are left out, so the
+main view of Files keeps your own theme. Turn off "Keep File and Folder Icons" to include them.
+
 Technically the app creates a small theme `IconOverride-Symbolic` in
 `~/.local/share/icons`. It contains copies of the chosen theme's symbolic icons and
 inherits from the icon theme you use now, and it becomes the active icon theme. "Use
 Default" gives your own theme back and deletes it. If you later pick another icon theme in
 Settings, the symbolic icons stop applying until you press Apply again. This is per user,
 and apps that draw their own icons (Qt, Electron, Firefox) are not affected.
+
+## Tested on
+
+Arch Linux with GNOME 51. With a symbolic theme applied, the file and folder icons in the
+main view of Files (Nautilus) stay on your own icon theme, and the sidebar uses the chosen
+theme's symbolic icons.
 
 ## What gets written
 
@@ -85,15 +94,13 @@ later does not break it.
 
 ## Testing the App before installing to system
 
-    mkdir icon-override
-    cd icon-ovveride
+    sudo pacman -S --needed python python-gobject gtk4 libadwaita librsvg polkit
     git clone https://github.com/xtocdra/icon-override.git
-    #first test the integrity of the app.
-    cd tests
-    python3 test_core.py
-    #then test the app from icon-override/src directory
-    cd ../src
-    python3 app.py
+    cd icon-override
+    # first test the integrity of the app
+    python3 tests/test_core.py
+    # then run the app from the source directory
+    python3 src/app.py
 
 "All users" is disabled when run from source: the app only runs a root-owned
 helper as root. Install the package to enable it.
@@ -101,18 +108,13 @@ helper as root. Install the package to enable it.
 
 ## Manual Install
 
-    #just do make install, if you are already cloning the git
-    mkdir icon-override
-    cd icon-ovveride
     git clone https://github.com/xtocdra/icon-override.git
-    make install
-    
-## AUR Install
+    cd icon-override
+    sudo make install
 
-    # use wget or curl to download PKGBUILD File
-    curl --create-dirs --output ./icon-ovveride/PKGBUILD  http://github.com/xtocdra/icon-override/blob/main/aur/PKGBUILD
+
+## Install with the PKGBUILD
+
+    mkdir icon-override-pkg && cd icon-override-pkg
+    curl -O https://raw.githubusercontent.com/xtocdra/icon-override/main/aur/PKGBUILD
     makepkg -si
-
-
-
-

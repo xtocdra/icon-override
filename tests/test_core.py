@@ -246,8 +246,8 @@ class SymbolicTests(unittest.TestCase):
         for f in files:
             write(os.path.join(base, rel, f), f"{folder}:{f}")
 
-    def apply(self, path=None):
-        return symbolic.apply(path or self.fancy, self.settings, self.icons, [self.icons])
+    def apply(self, path=None, **kw):
+        return symbolic.apply(path or self.fancy, self.settings, self.icons, [self.icons], **kw)
 
     def ours(self, *parts):
         return os.path.join(self.icons, symbolic.THEME, *parts)
@@ -325,6 +325,36 @@ class SymbolicTests(unittest.TestCase):
         self.assertEqual(sorted(os.listdir(self.ours())), ["index.theme", "ok"])
         self.assertNotIn("Fancy", read(self.ours("index.theme")))
         self.assertNotIn("Context", read(self.ours("index.theme")))
+
+    def make_files_theme(self):
+        base = os.path.join(self.icons, "Files")
+        write(os.path.join(base, "index.theme"),
+              "[Icon Theme]\nName=Files\nDirectories=symbolic/actions,symbolic/mimetypes\n\n"
+              "[symbolic/actions]\nSize=16\nContext=Actions\n\n"
+              "[symbolic/mimetypes]\nSize=16\nContext=MimeTypes\n")
+        kept = ["folder-new-symbolic.svg", "application-exit-symbolic.svg",
+                "open-menu-symbolic.svg", "go-next-symbolic.svg"]
+        dropped = ["folder-symbolic.svg", "folder-documents-symbolic.svg",
+                   "inode-directory-symbolic.svg", "text-x-generic-symbolic.svg",
+                   "emblem-symbolic-link-symbolic.svg", "application-x-executable-symbolic.svg"]
+        for name in kept + dropped:
+            write(os.path.join(base, "symbolic/actions", name), name)
+        write(os.path.join(base, "symbolic/mimetypes", "anything-symbolic.svg"), "m")
+        return base, kept, dropped
+
+    def test_file_and_folder_icons_are_left_alone_by_default(self):
+        base, kept, dropped = self.make_files_theme()
+        self.apply(base)
+        self.assertEqual(sorted(os.listdir(self.ours("symbolic/actions"))), sorted(kept))
+        self.assertFalse(os.path.exists(self.ours("symbolic/mimetypes")))
+        self.assertTrue(symbolic.keeps_file_icons(self.icons))
+
+    def test_file_icons_can_be_included(self):
+        base, kept, dropped = self.make_files_theme()
+        self.apply(base, keep_file_icons=False)
+        self.assertEqual(len(os.listdir(self.ours("symbolic/actions"))), len(kept + dropped))
+        self.assertTrue(os.path.exists(self.ours("symbolic/mimetypes/anything-symbolic.svg")))
+        self.assertFalse(symbolic.keeps_file_icons(self.icons))
 
     def test_preview_finds_icons(self):
         found = symbolic.preview(self.fancy, ["window-close-symbolic", "nope-symbolic"],
