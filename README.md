@@ -90,6 +90,7 @@ later does not break it.
 - If you later change your icon theme in Settings, the override stops applying. The dialog says so, and pressing Apply again turns it back on.
 - Open apps may take a few seconds to update, or need a restart.
 - A theme with no symbolic icons is rejected without changing anything.
+- If you don't wish to override the existing default icon's on gnome-shell, you might disable the gnome extension.
 
 
 ## Testing the App before installing to system
